@@ -1,10 +1,11 @@
 let interviewList = [];
 let rejectedList = [];
-let currentStatus = 'all'
+let currentStatus = 'all-filter-btn'
 
 let totalCount = document.getElementById('totalCount');
 let interviewCount = document.getElementById('interviewCount');
 let rejectedCount = document.getElementById('rejectedCount');
+let tabCount = document.getElementById('tabCount');
 
 const allFilterBtn = document.getElementById('all-filter-btn')
 const interviewFilterBtn = document.getElementById('interview-filter-btn')
@@ -15,42 +16,67 @@ const mainContainer = document.querySelector('main')
 const filterSection = document.getElementById('filtered-section')
 
 function calculateCount() {
-totalCount.innerText = allCardSection.children.length;
-interviewCount.innerText = interviewList.length
-rejectedCount.innerText = rejectedList.length
+    totalCount.innerText = allCardSection.children.length;
+    interviewCount.innerText = interviewList.length
+    rejectedCount.innerText = rejectedList.length
 }
 calculateCount()
+updateEmptyState();
+
 function toggleStyle(id) {
-allFilterBtn.classList.add('bg-white', 'text-[#64748B]')
-interviewFilterBtn.classList.add('bg-white', 'text-[#64748B]')
-rejectedFilterBtn.classList.add('bg-white', 'text-[#64748B]')
 
-allFilterBtn.classList.remove('bg-black', 'text-white')
-interviewFilterBtn.classList.remove('bg-black', 'text-white')
-rejectedFilterBtn.classList.remove('bg-black', 'text-white')
+  currentStatus = id;
 
-
-const selected = document.getElementById(id)
-    currentStatus = id
-    console.log(currentStatus);
-// console.log(selected);
-
-selected.classList.remove('bg-white', 'text-[#64748B]')
-selected.classList.add('bg-[#3B82F6]', 'text-white')
-
-  if(id == 'interview-filter-btn'){
-    allCardSection.classList.add('hidden');
-    filterSection.classList.remove('hidden')
- } else if (id == 'all-filter-btn'){
-    allCardSection.classList.remove('hidden');
-    filterSection.classList.add('hidden')
- } else if (id == 'rejected-filter-btn') {
-    allCardSection.classList.add('hidden');
-     filterSection.classList.remove('hidden')
-        renderRejected()
-    }
-
+  if(id === "all-filter-btn"){
+      allCardSection.classList.remove('hidden');
+      filterSection.classList.add('hidden');
+      tabCount.innerText = allCardSection.children.length;
+  } 
+  else if(id === "interview-filter-btn"){
+      allCardSection.classList.add('hidden');
+      filterSection.classList.remove('hidden');
+      renderInterview();
+      tabCount.innerText = interviewList.length;
+  } 
+  else if(id === "rejected-filter-btn"){
+      allCardSection.classList.add('hidden');
+      filterSection.classList.remove('hidden');
+      renderRejected();
+      tabCount.innerText = rejectedList.length;
+  }
+  updateEmptyState();
 }
+
+// function toggleStyle(id) {
+//     allFilterBtn.classList.add('bg-white', 'text-[#64748B]')
+//     interviewFilterBtn.classList.add('bg-white', 'text-[#64748B]')
+//     rejectedFilterBtn.classList.add('bg-white', 'text-[#64748B]')
+
+//     allFilterBtn.classList.remove('bg-black', 'text-white')
+//     interviewFilterBtn.classList.remove('bg-black', 'text-white')
+//     rejectedFilterBtn.classList.remove('bg-black', 'text-white')
+
+// const selected = document.getElementById(id)
+//     currentStatus = id
+//     console.log(currentStatus);
+
+// selected.classList.remove('bg-white', 'text-[#64748B]')
+// selected.classList.add('bg-[#3B82F6]', 'text-white')
+
+//   if(id == 'interview-filter-btn'){
+//      allCardSection.classList.add('hidden');
+//      filterSection.classList.remove('hidden')
+//      renderInterview();
+//  } else if (id == 'all-filter-btn'){
+//      allCardSection.classList.remove('hidden');
+//      filterSection.classList.add('hidden')
+//  } else if (id == 'rejected-filter-btn') {
+//      allCardSection.classList.add('hidden');
+//      filterSection.classList.remove('hidden')
+//      renderRejected()
+//     }
+// updateEmptyState();
+// }
 
 mainContainer.addEventListener('click', function (event) {
   // console.log(event.target.parentNode.parentNode);
@@ -64,7 +90,7 @@ mainContainer.addEventListener('click', function (event) {
     const status = parenNode.querySelector('.status').innerText
     const cardp3 = parenNode.querySelector('.card-p3').innerText
 
-    parenNode.querySelector('.status').innerText = 'INTERVIEW'
+ parenNode.querySelector('.status').innerText = 'INTERVIEW'
 
   const cardInfo = {
     cardh2,
@@ -85,6 +111,7 @@ mainContainer.addEventListener('click', function (event) {
         }
 
          calculateCount()
+         updateEmptyState();
   //  renderinterview()
    } else if (event.target.classList.contains('rejected-btn')) {
         const parenNode = event.target.parentNode.parentNode;
@@ -95,13 +122,13 @@ mainContainer.addEventListener('click', function (event) {
         const status = parenNode.querySelector('.status').innerText
         const cardp3 = parenNode.querySelector('.card-p3').innerText
 
-        parenNode.querySelector('.status').innerText = 'RRJECTED'
+        parenNode.querySelector('.status').innerText = 'REJECTED'
 
         const cardInfo = {
             cardh2,
             cardp1,
             cardp2,
-            status: 'RRJECTED',
+            status: 'REJECTED',
             cardp3
         }
 
@@ -111,29 +138,47 @@ mainContainer.addEventListener('click', function (event) {
             rejectedList.push(cardInfo)
         }
 
-        // removing the plant from thriving list
         interviewList = interviewList.filter(item => item.cardh2 != cardInfo.cardh2)
-
-        // console.log(thrivingList);
-
-        // after remove rerender the html
+        
         if (currentStatus == "interview-filter-btn") {
             renderInterview();
         }
         calculateCount()
-
+        updateEmptyState();
     }
 
- }
-)
+else if (event.target.classList.contains('delete-btn')) {
+
+    const parentCard = event.target.parentNode.parentNode;
+
+    const cardTitle = parentCard.querySelector('.card-h2').innerText;
+
+    interviewList = interviewList.filter(item => item.cardh2 !== cardTitle);
+
+    rejectedList = rejectedList.filter(item => item.cardh2 !== cardTitle);
+
+    parentCard.remove();
+
+    calculateCount();
+    updateEmptyState();
+  
+    if (currentStatus === 'interview-filter-btn') {
+        renderInterview();
+    }
+
+    if (currentStatus === 'rejected-filter-btn') {
+        renderRejected();
+    }
+}
+ })
 
 function renderInterview() {
-  filterSection.innerHTML = ''
+   filterSection.innerHTML = ''
 
   for(let interview of interviewList){
     console.log(interview);
-    let div = document.createElement('div');
-    div.className = 'flex justify-between bg-white p-6 rounded-lg'
+  let div = document.createElement('div');
+    div.className = 'flex justify-between bg-white p-6 rounded-lg mb-5'
     div.innerHTML = `
       <div>
         <h2 class="card-h2 text-[18px] font-semibold text-[#002C5C]">${interview.cardh2}</h2>
@@ -155,19 +200,18 @@ function renderInterview() {
 }
 
 function renderRejected() {
-    // make the filterSection empty every time
+    
     filterSection.innerHTML = ''
-    // crating innerHtml
     for (let rejected of rejectedList) {
 
         let div = document.createElement('div');
-        div.className = 'flex justify-between bg-white p-6 rounded-lg'
+        div.className = 'flex justify-between bg-white p-6 rounded-lg mb-5'
         div.innerHTML = `
          <div>
-        <h2 class="card-h2 text-[18px] font-semibold text-[#002C5C]">${rijected.cardh2}</h2>
+        <h2 class="card-h2 text-[18px] font-semibold text-[#002C5C]">${rejected.cardh2}</h2>
         <p class="card-p1 text-[#64748B]">React Native Developer</p>
         <p class="card-p2 my-5 text-[#64748B]">Remote• Full-time • $130,000 - $175,000</p>
-        <button class="status bg-[#EEF4FF] px-3 py-2 rounded text-[#002C5C] border border-gray-500 text-sm">${rijected.status}</button>
+        <button class="status bg-[#EEF4FF] px-3 py-2 rounded text-[#002C5C] border border-gray-500 text-sm">${rejected.status}</button>
         <p class="card-p3 mb-5 text-[#323B49] mt-3">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
         <div class="flex gap-4">
           <button class="interview-btn bg-white text-[#10B981]  border border-[#10B981] font-semibold px-3 py-2 rounded text-sm">INTERVIEW</button>
@@ -181,3 +225,34 @@ function renderRejected() {
         filterSection.appendChild(div)
     }
 }
+
+// function updateEmptyState() {
+//   const emptyState = document.getElementById("emptyState");
+
+//   if (
+//     currentStatus === 'all-filter-btn' && allCardSection.children.length === 0 ||
+//     currentStatus === 'interview-filter-btn' && interviewList.length === 0 ||
+//     currentStatus === 'rejected-filter-btn' && rejectedList.length === 0
+//   ) {
+//     emptyState.classList.remove("hidden"); 
+//   } else {
+//     emptyState.classList.add("hidden"); 
+//   }
+// }
+
+
+function updateEmptyState() {
+  const emptyState = document.getElementById("emptyState");
+
+  if (
+    (currentStatus === 'all-filter-btn' && allCardSection.children.length === 0) ||
+    (currentStatus === 'interview-filter-btn' && interviewList.length === 0) ||
+    (currentStatus === 'rejected-filter-btn' && rejectedList.length === 0)
+  ) {
+    emptyState.classList.remove("hidden"); 
+  } else {
+    emptyState.classList.add("hidden"); 
+  }
+}
+
+

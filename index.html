@@ -20,15 +20,15 @@
   <header class="container mx-auto mt-[60px] mb-[30px]">
     <h1 class="font-bold text-[32px] text-[#002C5C] pb-5">Job Application Tracker</h1>
     <div class="grid grid-cols-3 gap-5">
-      <div class="bg-white p-5">
+      <div class="bg-white p-5 rounded-lg">
         <p class="font-medium">Total</p>
         <p id="totalCount" class="text-[#002C5C] font-bold text-[24px]">0</p>
       </div>
-      <div class="bg-white p-5">
+      <div class="bg-white p-5 rounded-lg">
          <p class="font-medium">Interview</p>
          <p id="interviewCount" class="text-[#10B981] font-bold text-[24px]">0</p>
       </div>
-      <div class="bg-white p-5">
+      <div class="bg-white p-5 rounded-lg">
         <p class="font-medium">Rejected</p>
         <p id="rejectedCount" class="text-[#EF4444] font-bold text-[24px]">0</p>
       </div>
@@ -47,12 +47,21 @@
     <button onclick="toggleStyle('rejected-filter-btn')" class="bg-white px-5 py-2 rounded-lg text-[#64748B]" id="rejected-filter-btn">Rejected</button>
    </div>
  <!--Filterd-card-->
-   <section id="filtered-section " class="hidden">
+   <section id="filtered-section" class="hidden">
 
    </section>
+
+<!-- Empty State -->
+<div id="emptyState" class="hidden text-center mt-10 container mx-auto bg-white px-10 py-20">
+  <img src="image/assignment_7959593 1.png" 
+       class="w-20 mx-auto mb-4">
+  <h3 class="text-lg font-semibold">No jobs Available</h3>
+  <p class="text-gray-500">Check back soon for new job opportunities</p>
+</div> 
+
    <section id="allcards" class="space-y-5">
     <!--card-1-->
-     <div class="flex justify-between bg-white p-6 rounded-lg">
+     <div class="flex justify-between bg-white p-6 rounded-lg mb-5">
       <div>
         <div>
           <h2 class="card-h2 text-[18px] font-semibold text-[#002C5C]">Mobile First Corp</h2>
@@ -63,7 +72,7 @@
         <p class="card-p3 mb-5 text-[#323B49] mt-3">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
         <div class="flex gap-4">
           <button class="interview-btn bg-white text-[#10B981]  border border-[#10B981] font-semibold px-3 py-2 rounded text-sm">INTERVIEW</button>
-          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">RRJECTED</button>
+          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">REJECTED</button>
         </div>
       </div>
       <div>
@@ -83,7 +92,7 @@
         <p class="card-p3 mb-5 text-[#323B49] mt-3">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
         <div class="flex gap-4">
           <button class="interview-btn bg-white text-[#10B981]  border border-[#10B981] font-semibold px-3 py-2 rounded text-sm">INTERVIEW</button>
-          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">RRJECTED</button>
+          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">REJECTED</button>
         </div>
       </div>
       <div>
@@ -102,7 +111,7 @@
         <p class="card-p3 mb-5 text-[#323B49] mt-3">Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.</p>
         <div class="flex gap-4">
           <button class="interview-btn bg-white text-[#10B981]  border border-[#10B981] font-semibold px-3 py-2 rounded text-sm">INTERVIEW</button>
-          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">RRJECTED</button>
+          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">REJECTED</button>
         </div>
       </div>
       <div>
@@ -121,7 +130,7 @@
         <p class="card-p3 mb-5 text-[#323B49] mt-3">Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices and cloud infrastructure.</p>
         <div class="flex gap-4">
           <button class="interview-btn bg-white text-[#10B981]  border border-[#10B981] font-semibold px-3 py-2 rounded text-sm">INTERVIEW</button>
-          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">RRJECTED</button>
+          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">REJECTED</button>
         </div>
       </div>
       <div>
@@ -140,7 +149,7 @@
         <p class="card-p3 mb-5 text-[#323B49] mt-3">Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development expertise required.</p>
         <div class="flex gap-4">
           <button class="interview-btn bg-white text-[#10B981]  border border-[#10B981] font-semibold px-3 py-2 rounded text-sm">INTERVIEW</button>
-          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">RRJECTED</button>
+          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">REJECTED</button>
         </div>
       </div>
       <div>
@@ -159,7 +168,7 @@
         <p class="card-p3 mb-5 text-[#323B49] mt-3">Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health insurance, and professional development opportunities.</p>
         <div class="flex gap-4">
           <button class="interview-btn bg-white text-[#10B981]  border border-[#10B981] font-semibold px-3 py-2 rounded text-sm">INTERVIEW</button>
-          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">RRJECTED</button>
+          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">REJECTED</button>
         </div>
       </div>
       <div>
@@ -178,7 +187,7 @@
         <p class="card-p3 mb-5 text-[#323B49] mt-3">Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits and equity package included.</p>
         <div class="flex gap-4">
           <button class="interview-btn bg-white text-[#10B981]  border border-[#10B981] font-semibold px-3 py-2 rounded text-sm">INTERVIEW</button>
-          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">RRJECTED</button>
+          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">REJECTED</button>
         </div>
       </div>
       <div>
@@ -197,7 +206,7 @@
         <p class="card-p3 mb-5 text-[#323B49] mt-3">We are looking for an experienced Frontend Developer to build scalable web applications using React and TypeScript. You will work with a talented team on cutting-edge projects.</p>
         <div class="flex gap-4">
           <button class="interview-btn bg-white text-[#10B981]  border border-[#10B981] font-semibold px-3 py-2 rounded text-sm">INTERVIEW</button>
-          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">RRJECTED</button>
+          <button class="rejected-btn bg-white text-[#EF4444] border border-[#EF4444] font-semibold px-3 py-1 rounded text-sm">REJECTED</button>
         </div>
       </div>
       <div>
